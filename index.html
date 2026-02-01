@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Message Box</title>
+
+    <style>
+        body {
+            background: #0b1c33;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: Arial;
+        }
+
+        textarea {
+            width: 400px;
+            height: 120px;
+            font-size: 18px;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .count {
+            color: white;
+            text-align: right;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div>
+        <textarea id="msg" placeholder="Type your message..." maxlength="150"></textarea>
+        <div class="count">
+            <span id="num">0</span>/150
+        </div>
+    </div>
+
+    <script>
+        let msg = document.getElementById("msg");
+        let num = document.getElementById("num");
+
+        msg.oninput = function () {
+            num.innerText = msg.value.length;
+        };
+    </script>
+
+</body>
+</html>
